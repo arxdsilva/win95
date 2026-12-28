@@ -1,6 +1,6 @@
-# win95 - Windows 95 Theme for VS Code
+# win95 - [REDACTED] Retro 95 Theme for VS Code
 
-**win95** is a free, light color theme for Visual Studio Code, Cursor and VSCodium that recreates the look of Windows 95: a silver-gray `#C0C0C0` editor, a navy `#00007F` activity bar and a teal `#018283` status bar, with syntax colors tuned for readability. Extension ID: `asilva.win95`.
+**win95** is a free, oldschool light color theme for Visual Studio Code, Cursor and VSCodium that recreates the look of a certain 1995 operating system: a silver-gray `#C0C0C0` editor, a navy `#00007F` activity bar and a teal `#018283` status bar, with syntax colors tuned for readability. Extension ID: `asilva.win95`.
 
 ![win95 VS Code theme showing Go code on a silver-gray editor with a navy activity bar, teal status bar and integrated terminal](example-v3.png)
 
@@ -14,6 +14,16 @@
 | Price | Free |
 | License | [MIT](LICENSE) |
 | Get it from | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=asilva.win95) · [Open VSX](https://open-vsx.org/extension/asilva/win95) |
+
+## Compatibility
+
+| System | Compatible? |
+|---|---|
+| Windows 11 | ✅ |
+| Windows 10 | ✅ |
+| macOS | ✅ |
+| Linux | ✅ |
+| Windows 95 | ❌ Sorry |
 
 ## Install
 
@@ -65,7 +75,7 @@ Or set it in `settings.json`:
 
 ## Features
 
-- **Windows 95 interface colors:** silver-gray editor, navy activity bar, teal status bar and khaki tab bar.
+- **Old-school mid-90s interface colors:** silver-gray editor, navy activity bar, teal status bar and khaki tab bar.
 - **Readable syntax highlighting:** distinct colors for keywords, strings, numbers, functions and types on the gray background.
 - **Classic light-blue selection** and a light current-line highlight.
 - **Color-coded diagnostics:** red errors, orange warnings and green info messages.
@@ -83,7 +93,7 @@ Yes. The theme is published to the VS Code Marketplace and to Open VSX, so it in
 
 ### Is there a dark version of win95?
 
-No. win95 is a light theme only, like the original Windows 95 interface.
+No. win95 is a light theme only, like the 1995 original.
 
 ### How do I change a single color?
 
@@ -106,6 +116,10 @@ Override it for this theme only in `settings.json`:
 
 Press `Ctrl+K Ctrl+T` (`Cmd+K Cmd+T` on macOS) and pick another theme. To remove win95 completely, uninstall it from the Extensions view.
 
+### What does [REDACTED] stand for?
+
+A word we were asked to remove from the title.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
@@ -117,3 +131,5 @@ If you encounter any issues or have suggestions for improvement, please [submit 
 ## License
 
 This theme is licensed under the [MIT License](LICENSE).
+
+Windows is a trademark of the Microsoft group of companies. This project is not affiliated with or endorsed by Microsoft.

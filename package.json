@@ -1,9 +1,9 @@
 {
     "name": "win95",
     "publisher": "asilva",
-    "displayName": "win95 - Windows 95 Theme",
+    "displayName": "win95 - [REDACTED] Retro 95 Theme",
     "license": "MIT",
-    "description": "Retro Windows 95 light color theme for VS Code: classic silver-gray editor, navy activity bar and teal status bar with readable syntax colors.",
+    "description": "Oldschool retro 90s light color theme for VS Code: classic silver-gray editor, navy activity bar and teal status bar with readable syntax colors. Not compatible with Windows 95.",
     "version": "2.0.1",
     "icon": "icon.png",
     "galleryBanner": {
@@ -12,9 +12,12 @@
     },
     "pricing": "Free",
     "keywords": [
-        "windows 95",
         "win95",
-        "windows 98",
+        "95",
+        "retro 95",
+        "chicago",
+        "oldschool",
+        "old school",
         "retro",
         "retro theme",
         "vintage",
