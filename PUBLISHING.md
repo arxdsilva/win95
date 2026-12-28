@@ -6,10 +6,11 @@ How to release a new version of `asilva.win95` to the [VS Code Marketplace](http
 
 Pushing a `v*` tag runs [`.github/workflows/publish.yml`](.github/workflows/publish.yml). The workflow:
 
-1. Checks that the tag matches the `version` in `package.json`.
-2. Logs in to Azure with a Microsoft Entra ID managed identity (OIDC, no stored token).
-3. Packages the extension once (`npm run package` → `win95.vsix`).
-4. Publishes that same VSIX to the Marketplace (`npm run publish:marketplace`) and to Open VSX (`npm run publish:openvsx`).
+1. Runs the theme checks (`npm test`): contrast, color-blind separation and the README palette.
+2. Checks that the tag matches the `version` in `package.json`.
+3. Logs in to Azure with a Microsoft Entra ID managed identity (OIDC, no stored token).
+4. Packages the extension once (`npm run package` → `win95.vsix`).
+5. Publishes that same VSIX to the Marketplace (`npm run publish:marketplace`) and to Open VSX (`npm run publish:openvsx`).
 
 Both publish steps use `--skip-duplicate`, so re-running a release is safe.
 

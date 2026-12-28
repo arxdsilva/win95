@@ -1,8 +1,8 @@
 # win95 - [REDACTED] Retro 95 Theme for VS Code
 
-**win95** is a free, oldschool light color theme for Visual Studio Code, Cursor and VSCodium that recreates the look of a certain 1995 operating system: a silver-gray `#C0C0C0` editor, a navy `#00007F` activity bar and a teal `#018283` status bar, with syntax colors tuned for readability. Extension ID: `asilva.win95`.
+**win95** is a free, oldschool light color theme for Visual Studio Code, Cursor and VSCodium that recreates the look of a certain 1995 operating system: a silver-gray `#C0C0C0` editor, a navy `#00007F` activity bar and a teal `#018283` status bar, with dark syntax colors that all meet the 4.5:1 WCAG contrast minimum. Extension ID: `asilva.win95`.
 
-![win95 VS Code theme showing Go code on a silver-gray editor with a navy activity bar, teal status bar and integrated terminal](example-v3.png)
+![win95 VS Code theme showing Go code in dark, readable syntax colors on a silver-gray editor, with a navy activity bar and teal status bar](example-v4.png)
 
 ## Quick facts
 
@@ -50,35 +50,36 @@ Or set it in `settings.json`:
 | Element | Color |
 |---|---|
 | Editor background | `#C0C0C0` silver gray |
-| Editor text | `#303030` |
+| Editor text | `#000000` black |
 | Activity bar | `#00007F` navy |
 | Status bar | `#018283` teal |
 | Tab bar | `#E5E6BE` khaki |
-| Inactive tabs, gutter | `#D3D3D3` |
+| Inactive tabs | `#D3D3D3` |
 | Selection | `#ADD8E6` light blue |
-| Current line | `#EFEFEF` |
-| Line numbers | `#808080` |
-| Errors / warnings / info | `#FF0000` / `#FFA500` / `#008000` |
+| Current line | `#CCCCCC` |
+| Line numbers | `#484848` |
+| Errors / warnings / info | `#A00000` / `#7A4200` / `#000080` |
 
 ### Syntax
 
 | Token | Color |
 |---|---|
-| Comments | `#008000` green |
-| Keywords | `#4B83CD` blue |
-| Strings | `#448C27` green |
-| Numbers and constants (`true`, `nil`) | `#AB6526` orange |
-| Function names | `#AA3731` red, bold |
-| Types and classes | `#7A3E9D` purple, bold |
+| Comments | `#002808` dark green, italic |
+| Keywords | `#0030C2` blue |
+| Strings | `#883000` brown |
+| Numbers and constants (`true`, `nil`) | `#6E0078` purple |
+| Function names | `#000000` black, bold |
+| Types and classes | `#005058` teal |
 | Operators | `#000000` black |
-| Punctuation | `#777777` gray |
+| Punctuation | `#303030` dark gray |
 
 ## Features
 
 - **Old-school mid-90s interface colors:** silver-gray editor, navy activity bar, teal status bar and khaki tab bar.
-- **Readable syntax highlighting:** distinct colors for keywords, strings, numbers, functions and types on the gray background.
+- **Readable syntax highlighting:** every syntax color has at least 4.5:1 contrast on the gray editor, and on its selection, search and diff highlights.
+- **Color-blind friendly:** the main syntax colors stay distinct in simulations of red, green and blue color blindness.
 - **Classic light-blue selection** and a light current-line highlight.
-- **Color-coded diagnostics:** red errors, orange warnings and green info messages.
+- **Color-coded diagnostics:** dark red errors, brown warnings and navy info messages.
 - **Works with any language** that VS Code highlights, including Go, TypeScript, JavaScript, Python, Rust, HTML, CSS, JSON and Markdown.
 
 ## FAQ
@@ -107,7 +108,7 @@ Override it for this theme only in `settings.json`:
 },
 "editor.tokenColorCustomizations": {
   "[win95]": {
-    "comments": "#006400"
+    "comments": "#005000"
   }
 }
 ```

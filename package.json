@@ -53,6 +53,7 @@
         "url": "https://github.com/arxdsilva/win95/issues"
     },
     "scripts": {
+        "test": "node --test",
         "package": "vsce package --out win95.vsix",
         "publish:marketplace": "vsce publish --packagePath win95.vsix --azure-credential --skip-duplicate",
         "publish:openvsx": "ovsx publish --packagePath win95.vsix --skip-duplicate"

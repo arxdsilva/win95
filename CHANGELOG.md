@@ -4,6 +4,14 @@ All notable changes to the "win95" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## v2.1.0
+- Darker syntax colors: all of them now have at least 4.5:1 contrast on the silver editor, and on its selection, search and diff highlights
+- The main syntax colors stay distinct in simulations of color blindness
+- Functions are now bold black, comments are italic, and types are no longer bold
+- Semantic highlighting is on, with the same colors
+- Easier to see: bracket pairs, line numbers, error and warning squiggles, inlay hints and CodeLens
+- The gutter now matches the silver editor, and the current-line highlight is softer
+
 ## v2.0.3
 - Updated the packaging and publishing tools; no changes to the theme
 

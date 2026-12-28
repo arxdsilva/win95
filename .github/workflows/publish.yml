@@ -25,6 +25,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm test
+
       - name: Check tag matches package.json version
         if: github.ref_type == 'tag'
         run: |

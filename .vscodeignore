@@ -7,3 +7,4 @@ example*.png
 PUBLISHING.md
 azure-pipelines.yml
 .claude/**
+test/**
