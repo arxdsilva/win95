@@ -4,6 +4,9 @@ All notable changes to the "win95" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## v2.0.3
+- Updated the packaging and publishing tools; no changes to the theme
+
 ## v2.0.2
 - Removed one (1) word from the title, as requested
 - New display name: win95 - [REDACTED] Retro 95 Theme
