@@ -108,6 +108,12 @@ function codeBackgrounds() {
     "editor.wordHighlightStrongBackground",
     "editor.wordHighlightTextBackground",
     "editor.linkedEditingBackground",
+    "merge.currentHeaderBackground",
+    "merge.currentContentBackground",
+    "merge.incomingHeaderBackground",
+    "merge.incomingContentBackground",
+    "peekViewEditor.background",
+    "peekViewEditor.matchHighlightBackground",
   ]) {
     result[key] = need(key);
     result[`${key} on current line`] = need(key, line);
@@ -129,6 +135,14 @@ function assertReadable(foregrounds, backgrounds, min) {
 test("the color formulas match published reference values", () => {
   assert.equal(contrast("#000000", "#FFFFFF"), 21);
   assert.equal(ciede2000([50, 2.6772, -79.7751], [50, 0, -82.7485]).toFixed(4), "2.0425");
+});
+
+// VS Code warns about an opaque value here, because it hides the text or selection below it.
+test("overlays are see-through", () => {
+  const overlay = /^(editor\.(findMatchHighlight|selectionHighlight|wordHighlight\w*|linkedEditing)Background|merge\.\w+(Header|Content)Background|chat\.request(Bubble\w*Background|CodeBorder)|diffEditor\.(inserted|removed)(Text|Line)Background)$/;
+  const keys = Object.keys(colors).filter((key) => overlay.test(key));
+  assert.ok(keys.length >= 16, `only ${keys.length} overlays found`);
+  assert.deepEqual(keys.filter((key) => !/^#[0-9a-f]{6}(?!ff)[0-9a-f]{2}$/i.test(colors[key])), []);
 });
 
 test("the editor stays silver", () => {
@@ -210,6 +224,128 @@ test("semantic colors are switched on and agree with the token colors", () => {
   }
 });
 
+// Interface text and the surface it sits on. Both must be set, or VS Code's modern default shows.
+const TEXT_ON_SURFACE = {
+  "editor.background": ["foreground", "descriptionForeground", "errorForeground", "icon.foreground", "textLink.foreground", "textLink.activeForeground", "breadcrumb.foreground", "breadcrumb.focusForeground", "tab.activeForeground", "pickerGroup.foreground", "settings.headerForeground"],
+  "sideBar.background": ["sideBar.foreground", "sideBarTitle.foreground", "list.highlightForeground", "list.errorForeground", "list.warningForeground", "list.deemphasizedForeground", "gitDecoration.addedResourceForeground", "gitDecoration.modifiedResourceForeground", "gitDecoration.deletedResourceForeground", "gitDecoration.renamedResourceForeground", "gitDecoration.untrackedResourceForeground", "gitDecoration.ignoredResourceForeground", "gitDecoration.conflictingResourceForeground", "gitDecoration.stageModifiedResourceForeground", "gitDecoration.stageDeletedResourceForeground", "gitDecoration.submoduleResourceForeground"],
+  "sideBarSectionHeader.background": ["sideBarSectionHeader.foreground"],
+  "list.hoverBackground": ["list.hoverForeground", "list.errorForeground", "list.warningForeground", "gitDecoration.modifiedResourceForeground", "gitDecoration.ignoredResourceForeground"],
+  "list.inactiveSelectionBackground": ["list.inactiveSelectionForeground", "list.errorForeground", "list.warningForeground", "gitDecoration.modifiedResourceForeground", "gitDecoration.untrackedResourceForeground"],
+  "list.activeSelectionBackground": ["list.activeSelectionForeground", "list.focusHighlightForeground"],
+  "tab.inactiveBackground": ["tab.inactiveForeground", "tab.unfocusedInactiveForeground"],
+  "tab.hoverBackground": ["tab.hoverForeground"],
+  "editorGroupHeader.tabsBackground": ["tab.inactiveForeground", "tab.unfocusedActiveForeground"],
+  "titleBar.activeBackground": ["titleBar.activeForeground"],
+  "titleBar.inactiveBackground": ["titleBar.inactiveForeground"],
+  "commandCenter.background": ["commandCenter.foreground"],
+  "panel.background": ["panelTitle.activeForeground", "panelTitle.inactiveForeground"],
+  "menu.background": ["menu.foreground"],
+  "menu.selectionBackground": ["menu.selectionForeground"],
+  "menubar.selectionBackground": ["menubar.selectionForeground"],
+  "input.background": ["input.foreground", "input.placeholderForeground"],
+  "dropdown.background": ["dropdown.foreground"],
+  "checkbox.background": ["checkbox.foreground"],
+  "inputValidation.errorBackground": ["inputValidation.errorForeground"],
+  "inputValidation.warningBackground": ["inputValidation.warningForeground"],
+  "inputValidation.infoBackground": ["inputValidation.infoForeground"],
+  "button.background": ["button.foreground"],
+  "button.hoverBackground": ["button.foreground"],
+  "button.secondaryBackground": ["button.secondaryForeground"],
+  "button.secondaryHoverBackground": ["button.secondaryForeground"],
+  "badge.background": ["badge.foreground"],
+  "activityBarBadge.background": ["activityBarBadge.foreground"],
+  "editorWidget.background": ["editorWidget.foreground", "textLink.foreground"],
+  "editorHoverWidget.background": ["editorHoverWidget.foreground"],
+  "editorSuggestWidget.background": ["editorSuggestWidget.foreground", "editorSuggestWidget.highlightForeground"],
+  "editorSuggestWidget.selectedBackground": ["editorSuggestWidget.selectedForeground", "editorSuggestWidget.focusHighlightForeground"],
+  "quickInput.background": ["quickInput.foreground", "pickerGroup.foreground"],
+  "quickInputList.focusBackground": ["quickInputList.focusForeground"],
+  "notifications.background": ["notifications.foreground", "notificationLink.foreground"],
+  "notificationCenterHeader.background": ["notificationCenterHeader.foreground"],
+  "keybindingLabel.background": ["keybindingLabel.foreground"],
+  "peekViewTitle.background": ["peekViewTitleLabel.foreground", "peekViewTitleDescription.foreground"],
+  "peekViewResult.background": ["peekViewResult.fileForeground", "peekViewResult.lineForeground"],
+  "peekViewResult.selectionBackground": ["peekViewResult.selectionForeground"],
+  "statusBar.background": ["statusBar.foreground"],
+  "statusBar.noFolderBackground": ["statusBar.noFolderForeground"],
+  "statusBar.debuggingBackground": ["statusBar.debuggingForeground"],
+  "statusBarItem.remoteBackground": ["statusBarItem.remoteForeground"],
+  "statusBarItem.errorBackground": ["statusBarItem.errorForeground"],
+  "statusBarItem.warningBackground": ["statusBarItem.warningForeground"],
+  "banner.background": ["banner.foreground"],
+  "terminalStickyScrollHover.background": ["terminal.foreground"],
+  "debugView.valueChangedHighlight": ["debugTokenExpression.value", "debugTokenExpression.string", "debugTokenExpression.boolean", "debugTokenExpression.number"],
+  "terminal.background": ["terminal.foreground", ...["Black", "Red", "Green", "Yellow", "Blue", "Magenta", "Cyan", "White"].flatMap((name) => [`terminal.ansi${name}`, `terminal.ansiBright${name}`])],
+};
+
+// Edges a user needs to see to find a control.
+const CONTROL_EDGES = {
+  "input.border": ["input.background", "sideBar.background"],
+  "dropdown.border": ["dropdown.background", "editor.background"],
+  "checkbox.border": ["checkbox.background", "editor.background"],
+  "button.border": ["button.background", "editor.background"],
+  "widget.border": ["editorWidget.background", "editor.background"],
+  "menu.border": ["menu.background", "editor.background"],
+  focusBorder: ["editor.background", "input.background"],
+  "activityBar.foreground": ["activityBar.background"],
+  "activityBar.inactiveForeground": ["activityBar.background"],
+};
+
+function surface(key) {
+  assert.ok(colors[key], `${key} is not set`);
+  return over(colors[key], colors["editor.background"]);
+}
+
+test("interface text is readable on its surface", () => {
+  const failures = [];
+  for (const [bg, foregrounds] of Object.entries(TEXT_ON_SURFACE)) {
+    for (const fg of foregrounds) {
+      if (!colors[fg] || !colors[bg]) failures.push(`${colors[fg] ? bg : fg} is not set`);
+      else if (contrast(over(colors[fg], surface(bg)), surface(bg)) < TEXT_MIN) failures.push(`${fg} on ${bg}: ${contrast(colors[fg], surface(bg)).toFixed(2)}`);
+    }
+  }
+  assert.deepEqual([...new Set(failures)], []);
+});
+
+// VS Code keeps the match text in the file color on the navy selected row, so the highlight must not let navy through.
+test("a peek match looks the same on a selected result", () => {
+  const match = colors["peekViewResult.matchHighlightBackground"];
+  assert.equal(over(match, colors["peekViewResult.selectionBackground"]), over(match, colors["peekViewResult.background"]));
+  assertReadable([["peekViewResult.fileForeground", colors["peekViewResult.fileForeground"]]], { match }, TEXT_MIN);
+});
+
+test("control edges are visible", () => {
+  const failures = [];
+  for (const [edge, surfaces] of Object.entries(CONTROL_EDGES)) {
+    for (const bg of surfaces) {
+      const ratio = contrast(over(surface(edge), surface(bg)), surface(bg));
+      if (ratio < GRAPHIC_MIN) failures.push(`${edge} on ${bg}: ${ratio.toFixed(2)}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test("window surfaces are silver", () => {
+  const silver = ["sideBar.background", "panel.background", "titleBar.activeBackground", "editorGroupHeader.tabsBackground", "tab.activeBackground", "menu.background", "button.background", "editorWidget.background", "editorHoverWidget.background", "editorSuggestWidget.background", "quickInput.background", "notifications.background", "terminal.background", "breadcrumb.background"];
+  for (const key of silver) assert.equal(surface(key).toUpperCase(), "#C0C0C0", key);
+  for (const key of ["input.background", "dropdown.background", "checkbox.background", "tab.inactiveBackground", "list.hoverBackground", "list.inactiveSelectionBackground", "terminalStickyScrollHover.background"]) {
+    const [r, g, b] = channels(surface(key));
+    assert.ok(r === g && g === b && r >= 0xa8 && r <= 0xd4, `${key} ${colors[key]} is not a light gray`);
+  }
+});
+
+test("selected items are navy with white text", () => {
+  for (const name of ["list.activeSelection", "menu.selection", "menubar.selection", "quickInputList.focus", "peekViewResult.selection"]) {
+    assert.equal(colors[`${name}Background`], "#000080", name);
+    assert.equal(colors[`${name}Foreground`], "#FFFFFF", name);
+  }
+});
+
+test("the activity bar stays navy and the status bar stays teal", () => {
+  assert.equal(colors["activityBar.background"], "#00007F");
+  assert.equal(colors["statusBar.background"], "#018283");
+});
+
 test("the README palette matches the theme", () => {
   const listed = (label) => {
     const row = readme.split("\n").find((line) => line.startsWith(`| ${label}`));
@@ -221,7 +357,10 @@ test("the README palette matches the theme", () => {
     "Editor text": [colors["editor.foreground"]],
     "Activity bar": [colors["activityBar.background"]],
     "Status bar": [colors["statusBar.background"]],
+    Sidebar: [colors["sideBar.background"]],
     "Tab bar": [colors["editorGroupHeader.tabsBackground"]],
+    "Selected items": [colors["list.activeSelectionBackground"], colors["list.activeSelectionForeground"]],
+    "Input fields": [colors["input.background"], colors["input.border"]],
     "Inactive tabs": [colors["tab.inactiveBackground"]],
     Selection: [colors["editor.selectionBackground"]],
     "Current line": [colors["editor.lineHighlightBackground"]],

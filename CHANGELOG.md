@@ -4,6 +4,14 @@ All notable changes to the "win95" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## v2.2.0
+- The whole window is now silver gray: sidebar, tabs, panels, menus, inputs, buttons, pop-ups and notifications
+- The khaki tab bar is now silver
+- Selected items in lists and menus are navy with white text
+- New terminal palette: all 16 colors have at least 4.5:1 contrast on silver
+- Git status, error and warning colors are readable in the sidebar
+- New screenshots
+
 ## v2.1.0
 - Darker syntax colors: all of them now have at least 4.5:1 contrast on the silver editor, and on its selection, search and diff highlights
 - The main syntax colors stay distinct in simulations of color blindness

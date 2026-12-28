@@ -1,8 +1,8 @@
 # win95 - [REDACTED] Retro 95 Theme for VS Code
 
-**win95** is a free, oldschool light color theme for Visual Studio Code, Cursor and VSCodium that recreates the look of a certain 1995 operating system: a silver-gray `#C0C0C0` editor, a navy `#00007F` activity bar and a teal `#018283` status bar, with dark syntax colors that all meet the 4.5:1 WCAG contrast minimum. Extension ID: `asilva.win95`.
+**win95** is a free, oldschool light color theme for Visual Studio Code, Cursor and VSCodium that recreates the look of a certain 1995 operating system: a silver-gray `#C0C0C0` editor and window, a navy `#00007F` activity bar and a teal `#018283` status bar, with dark syntax colors that all meet the 4.5:1 WCAG contrast minimum. Extension ID: `asilva.win95`.
 
-![win95 VS Code theme showing Go code in dark, readable syntax colors on a silver-gray editor, with a navy activity bar and teal status bar](example-v4.png)
+![win95 VS Code theme showing Go code and a terminal in dark, readable colors on an all-gray window, with a navy activity bar and teal status bar](example-v5.png)
 
 ## Quick facts
 
@@ -53,8 +53,11 @@ Or set it in `settings.json`:
 | Editor text | `#000000` black |
 | Activity bar | `#00007F` navy |
 | Status bar | `#018283` teal |
-| Tab bar | `#E5E6BE` khaki |
-| Inactive tabs | `#D3D3D3` |
+| Sidebar | `#C0C0C0` silver gray |
+| Tab bar | `#C0C0C0` silver gray |
+| Inactive tabs | `#B0B0B0` |
+| Selected items | `#000080` navy, `#FFFFFF` text |
+| Input fields | `#D4D4D4`, `#606060` border |
 | Selection | `#ADD8E6` light blue |
 | Current line | `#CCCCCC` |
 | Line numbers | `#484848` |
@@ -75,7 +78,8 @@ Or set it in `settings.json`:
 
 ## Features
 
-- **Old-school mid-90s interface colors:** silver-gray editor, navy activity bar, teal status bar and khaki tab bar.
+- **Old-school mid-90s interface colors:** silver-gray editor, sidebar, tabs, menus, panels and buttons, with a navy activity bar, a teal status bar and navy selected items.
+- **Matching terminal:** all 16 terminal colors are readable on silver gray.
 - **Readable syntax highlighting:** every syntax color has at least 4.5:1 contrast on the gray editor, and on its selection, search and diff highlights.
 - **Color-blind friendly:** the main syntax colors stay distinct in simulations of red, green and blue color blindness.
 - **Classic light-blue selection** and a light current-line highlight.

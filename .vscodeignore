@@ -8,3 +8,4 @@ PUBLISHING.md
 azure-pipelines.yml
 .claude/**
 test/**
+.loops/**
