@@ -58,10 +58,10 @@
         "publish:openvsx": "ovsx publish --packagePath win95.vsix --skip-duplicate"
     },
     "devDependencies": {
-        "@vscode/vsce": "^3.9.2",
-        "ovsx": "^1.2.0"
+        "@vscode/vsce": "^4.1.1",
+        "ovsx": "^1.5.0"
     },
     "overrides": {
-        "encoding-sniffer": "^1.0.2"
+        "minimatch": "^11.0.8"
     }
 }
